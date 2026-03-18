@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CANOPY</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color:white;
+    background:url('background.jpg') no-repeat center/cover fixed;
+    overflow:hidden;
+}
+
+/* Overlay */
+body::before {
+    content:"";
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:linear-gradient(to bottom, rgba(0,0,0,0.7), rgba(0,0,0,0.9));
+    z-index:-1;
+}
+
+/* Container */
+.container {
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    animation:fadeIn 1.5s ease;
+}
+
+/* Title */
+.title {
+    font-family:'Cinzel', serif;
+    font-size:4em;
+    letter-spacing:4px;
+    margin-bottom:10px;
+    animation:glow 3s infinite alternate;
+}
+
+/* Subtitle */
+.subtitle {
+    font-size:1.2em;
+    color:#bbb;
+    margin-bottom:25px;
+    letter-spacing:1px;
+}
+
+/* Intro text */
+.intro {
+    max-width:650px;
+    font-size:0.95em;
+    line-height:1.6;
+    color:#ccc;
+    margin-bottom:20px;
+}
+
+/* Options */
+.options {
+    display:flex;
+    gap:25px;
+}
+
+/* Buttons */
+.option {
+    padding:15px 30px;
+    border:1px solid rgba(46,204,113,0.6);
+    border-radius:12px;
+    cursor:pointer;
+    transition:all 0.3s ease;
+    backdrop-filter:blur(4px);
+    background:rgba(0,0,0,0.3);
+    position:relative;
+    overflow:hidden;
+}
+
+.option:hover {
+    background:#2ecc71;
+    color:#0b0f0c;
+    transform:translateY(-5px) scale(1.05);
+    box-shadow:0 0 20px rgba(46,204,113,0.6);
+}
+
+/* Shine effect */
+.option::after {
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    top:0;
+    left:-100%;
+    background:linear-gradient(120deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition:0.5s;
+}
+.option:hover::after {
+    left:100%;
+}
+
+/* Footer */
+.footer {
+    position:absolute;
+    bottom:20px;
+    font-size:0.8em;
+    color:#888;
+    letter-spacing:1px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {opacity:0; transform:translateY(20px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+@keyframes glow {
+    from {text-shadow:0 0 5px rgba(46,204,113,0.3);}
+    to {text-shadow:0 0 20px rgba(46,204,113,0.8);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="title">CANOPY</div>
+<div class="subtitle">When The Forest Sleeps...</div>
+
+<div class="intro">
+    <p>
+        CANOPY is a bio-acoustic intelligence system that listens to the forest when the world is silent.
+        By analyzing hidden sound patterns — from bird calls to insect rhythms — it reveals the unseen health
+        of ecosystems and predicts changes before they become visible.
+    </p>
+
+    <p style="margin-top:10px;">
+        Whether you seek research insights, exploration guidance, or environmental monitoring,
+        the forest has already spoken.
+    </p>
+
+    <p style="margin-top:15px; font-style:italic; color:#aaa;">
+        The question is… are you listening?
+    </p>
+</div>
+
+<p style="margin:25px 0; letter-spacing:1px;">
+Choose your path into the forest:
+</p>
+
+<div class="options">
+    <div class="option" onclick="goResearch()">Research</div>
+    <div class="option" onclick="goTrekking()">Trekking</div>
+    <div class="option" onclick="comingSoon()">Forest Department</div>
+</div>
+
+</div>
+
+<div class="footer">Bio-Acoustic Intelligence System</div>
+
+<script>
+function goResearch(){
+    window.location.href = "dashboard.html";
+}
+
+function goTrekking(){
+    window.location.href = "trekking.html";
+}
+
+function comingSoon(){
+    alert("This path is not yet unlocked...");
+}
+</script>
+
+</body>
+</html>

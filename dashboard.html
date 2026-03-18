@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bio-Acoustic Intelligence System</title>
+
+<style>
+body {
+    margin:0;
+    font-family: Arial;
+    color:#fff;
+    background:url('background.jpg') no-repeat center/cover fixed;
+}
+body::before {
+    content:"";
+    position:fixed;
+    width:100%; height:100%;
+    background:rgba(0,0,0,0.5);
+    z-index:-1;
+}
+
+/* Topbar */
+.topbar {
+    height:60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 20px;
+    background:rgba(0,0,0,0.7);
+}
+
+/* Sidebar */
+.sidebar {
+    position:fixed;
+    top:60px;
+    width:200px;
+    height:100%;
+    background:rgba(0,0,0,0.8);
+}
+.sidebar a {
+    display:block;
+    padding:12px;
+    color:#ccc;
+    text-decoration:none;
+}
+.sidebar a.active {
+    color:#2ecc71;
+}
+
+/* Main */
+.main {
+    margin-left:200px;
+    margin-top:60px;
+    padding:15px;
+}
+
+/* Cards */
+.card {
+    background:rgba(0,0,0,0.5);
+    padding:12px;
+    margin-bottom:12px;
+    border-radius:10px;
+    min-height:70px;
+}
+
+/* Row */
+.row {
+    display:flex;
+    gap:10px;
+}
+.small-card {
+    background:rgba(0,0,0,0.4);
+    padding:8px;
+    border-radius:8px;
+}
+
+/* Graph */
+.graph-bar {
+    display:flex;
+    gap:5px;
+    height:80px;
+}
+.graph-bar div {
+    width:20px;
+    background:#2ecc71;
+}
+
+/* Risk */
+#risk-container {
+    background:#333;
+    height:15px;
+}
+#risk-inner {
+    height:100%;
+}
+
+/* Tabs */
+.tab {
+    animation:fade 0.3s ease;
+}
+@keyframes fade {
+    from {opacity:0; transform:translateY(10px);}
+    to {opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+<div>🌍 Silent Valley Forest</div>
+<div>Live Monitoring</div>
+<div>Research Mode</div>
+</div>
+
+<div class="sidebar">
+<a href="#" class="active">Dashboard</a>
+<a href="#">Soundscape</a>
+<a href="#">Analytics</a>
+<a href="#">Predictions</a>
+</div>
+
+<div class="main">
+
+<!-- DASHBOARD -->
+<div class="tab">
+<div class="card">
+<h2 id="health">Health Score: --</h2>
+</div>
+
+<div class="row">
+<div class="small-card" id="bird"></div>
+<div class="small-card" id="insect"></div>
+<div class="small-card" id="env"></div>
+</div>
+
+<div class="card">
+<h3>Activity Graph</h3>
+<div class="graph-bar">
+<div></div><div></div><div></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Recent Activity</h3>
+<ul id="timeline"></ul>
+</div>
+
+<div class="card">
+<h3>System Status</h3>
+<p>Nodes Active: 12/12</p>
+<p>Last Sync: Live</p>
+</div>
+</div>
+
+<!-- SOUND -->
+<div class="tab" style="display:none">
+<div class="card">
+<h3>Live Soundscape</h3>
+<p id="sound-info">All Frequencies</p>
+<button onclick="alert('Playing')">▶</button>
+<button onclick="alert('Paused')">⏸</button>
+<select id="sound-select">
+<option value="All">All</option>
+<option value="Birds">Birds</option>
+<option value="Insects">Insects</option>
+</select>
+</div>
+
+<div class="card">
+<h3>Frequency Activity</h3>
+<div class="graph-bar" id="sound-bars">
+<div></div><div></div><div></div><div></div>
+</div>
+</div>
+</div>
+
+<!-- ANALYTICS -->
+<div class="tab" style="display:none">
+<div class="card">
+<h3>Acoustic Indices</h3>
+<p>ADI: <span id="adi"></span></p>
+<p>ACI: <span id="aci"></span></p>
+<p>BI: <span id="bi"></span></p>
+</div>
+
+<div class="card">
+<h3>Correlation Insight</h3>
+<p id="corr"></p>
+</div>
+
+<div class="card">
+<h3>Time Analysis</h3>
+<p>Peak: Dawn</p>
+<p>Low: Midnight</p>
+</div>
+</div>
+
+<!-- PREDICTION -->
+<div class="tab" style="display:none">
+<div class="card">
+<h3>Prediction</h3>
+<p id="risk">0%</p>
+<p id="insight"></p>
+<div id="risk-container"><div id="risk-inner"></div></div>
+</div>
+
+<div class="card">
+<h3>Future Projection</h3>
+<p id="future"></p>
+</div>
+
+<div class="card">
+<h3>Recommended Action</h3>
+<p id="action"></p>
+</div>
+</div>
+
+</div>
+
+<script>
+
+// Tabs
+const links = document.querySelectorAll('.sidebar a');
+const tabs = document.querySelectorAll('.tab');
+
+links.forEach((l,i)=>{
+l.onclick=e=>{
+e.preventDefault();
+links.forEach(x=>x.classList.remove('active'));
+l.classList.add('active');
+tabs.forEach(t=>t.style.display='none');
+tabs[i].style.display='block';
+};
+});
+
+// Sound select
+document.getElementById("sound-select").onchange=e=>{
+document.getElementById("sound-info").textContent="Showing: "+e.target.value;
+};
+
+// Data
+let bird=70, insect=60, env=80;
+
+// Risk calc
+function calcRisk(){
+return Math.floor((100-insect)*0.5+(100-bird)*0.3+(100-env)*0.2);
+}
+
+// Update loop
+function update(){
+
+bird+=Math.random()*10-5;
+insect+=Math.random()*10-5;
+env+=Math.random()*6-3;
+
+bird=Math.max(0,Math.min(100,bird));
+insect=Math.max(0,Math.min(100,insect));
+env=Math.max(0,Math.min(100,env));
+
+// Dashboard
+document.getElementById("bird").textContent="Bird: "+Math.floor(bird);
+document.getElementById("insect").textContent="Insect: "+Math.floor(insect);
+document.getElementById("env").textContent="Env: "+Math.floor(env);
+
+// Graph
+let bars=document.querySelectorAll(".graph-bar div");
+bars[0].style.height=bird+"%";
+bars[1].style.height=insect+"%";
+bars[2].style.height=env+"%";
+
+// Risk
+let r=calcRisk();
+document.getElementById("risk").textContent=r+"%";
+document.getElementById("risk-inner").style.width=r+"%";
+
+// Health
+document.getElementById("health").textContent="Health Score: "+(100-r);
+
+// Insight
+let insight="";
+if(r<30) insight="Stable ecosystem";
+else if(r<60) insight="Minor imbalance";
+else insight="High ecological risk";
+document.getElementById("insight").textContent=insight;
+
+// Analytics
+document.getElementById("adi").textContent=(bird/100).toFixed(2);
+document.getElementById("aci").textContent=(insect/100).toFixed(2);
+document.getElementById("bi").textContent=((bird+insect)/200).toFixed(2);
+
+document.getElementById("corr").textContent=
+bird>insect?"Bird dominance":"Insect decline";
+
+// Prediction
+let future="", action="";
+if(r<30){future="Stable"; action="None";}
+else if(r<60){future="Fluctuation"; action="Monitor";}
+else{future="Decline expected"; action="Immediate action";}
+document.getElementById("future").textContent=future;
+document.getElementById("action").textContent=action;
+
+// Timeline
+let t=document.getElementById("timeline");
+let entry=document.createElement("li");
+entry.textContent=new Date().toLocaleTimeString()+" - Update recorded";
+if(t.children.length>5) t.removeChild(t.firstChild);
+t.appendChild(entry);
+
+}
+
+// Loop
+setInterval(update,3000);
+update();
+
+</script>
+
+</body>
+</html>
